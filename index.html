@@ -221,7 +221,16 @@
     details p { margin-top: 14px; font-size: 15px; }
 
     /* Appointment */
-    .appt { background: var(--sage-light); position: relative; overflow: hidden; }
+    .appt { background: var(--ink); position: relative; overflow: hidden; color: rgba(255,255,255,0.88); }
+    .appt .eyebrow { color: #F2C872; }
+    .appt .appt-info h2 { color: var(--white); }
+    .appt .appt-info > p { color: rgba(255,255,255,0.85); }
+    /* Cards and form sit on white, so their text must stay dark */
+    .appt .contact-line, .appt .form-card { color: var(--ink); }
+    .appt .contact-line small { color: var(--muted); }
+    .appt .contact-line strong { color: var(--ink); }
+    .appt .form-card h3, .appt .form-card label, .appt .form-card .field label { color: var(--ink); }
+    .appt .form-card > p, .appt .form-card .privacy { color: var(--muted); }
     .appt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
     .appt-info h2 { margin-bottom: 16px; }
     .appt-info > p { margin-bottom: 28px; }
@@ -495,14 +504,14 @@
     .review-card .reviewer strong { color: var(--ink); }
 
     /* Contact: same dark base as the footer */
-    #contact { background: var(--ink); color: rgba(255,255,255,0.88); }
-    #contact .eyebrow { color: #F2C872; }
-    #contact h2, #contact .info-row h3 { color: var(--white); }
-    #contact .info-row p { color: rgba(255,255,255,0.85); }
-    #contact .info-row .icon-badge { background: rgba(255,255,255,0.12); color: var(--white); }
-    #contact .btn-outline { color: var(--white); border-color: var(--white); }
-    #contact .btn-outline:hover { background: var(--white); color: var(--ink); }
-    #contact .map-card { box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+    #contact { background: var(--sage-light); color: var(--ink); }
+    #contact .eyebrow { color: var(--tertiary-dark); }
+    #contact h2, #contact .info-row h3 { color: var(--ink); }
+    #contact .info-row p { color: var(--muted); }
+    #contact .info-row .icon-badge { background: var(--white); color: var(--ink); }
+    #contact .btn-outline { color: var(--ink); border-color: var(--ink); }
+    #contact .btn-outline:hover { background: var(--ink); color: var(--white); }
+    #contact .map-card { box-shadow: var(--shadow); }
 
     /* Why choose: editorial two-column list instead of identical boxes */
     #why-choose .container { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
