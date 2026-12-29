@@ -83,7 +83,7 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
-    .nav-wrap { display: flex; align-items: center; justify-content: space-between; height: 100px; gap: 28px; }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; height: 116px; gap: 28px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
       width: 41px; height: 41px; border-radius: 50%;
@@ -93,31 +93,51 @@
     .logo-img { height: 48px; width: auto; display: block; }
     .header-logo { height: 64px; width: auto; border-radius: 0; }
     footer .logo-img { background: #fff; border-radius: 10px; padding: 4px 8px; height: 64px; }
-    .brand-name { font-weight: 800; font-size: 20px; line-height: 1.1; }
-    .brand-sub { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .brand-name { font-weight: 800; font-size: 22px; line-height: 1.1; }
+    .brand-sub { font-size: 14px; font-weight: 600; color: var(--muted); }
     nav ul { display: flex; list-style: none; gap: 28px; }
-    nav a { font-size: 15px; font-weight: 700; color: var(--ink); }
+    nav a { font-size: 17px; font-weight: 700; color: var(--ink); }
     .brand-name { white-space: nowrap; }
     header nav a { white-space: nowrap; }
-    @media (min-width: 1401px) and (max-width: 1600px) {
+    header nav a.nav-two-line { white-space: normal; line-height: 1.25; text-align: center; }
+    @media (min-width: 1441px) and (max-width: 1600px) {
       nav ul { gap: 12px; }
       nav a { font-size: 14.5px; }
       .header-cta { gap: 8px; }
       .header-cta .btn { padding-left: 16px; padding-right: 16px; }
       .brand-sub { max-width: 165px; }
+      .brand-blog { max-width: 150px; }
       header .nav-wrap { gap: 16px; }
     }
 
-    @media (min-width: 1401px) {
-      header .nav-wrap { max-width: 1400px; gap: 24px; }
+    @media (min-width: 1441px) {
+      header .nav-wrap { max-width: 1800px; gap: 24px; }
       .brand { flex: 0 0 auto; }
       .brand-sub { white-space: normal; max-width: 200px; line-height: 1.3; }
-      header nav { flex: 1 1 auto; display: flex; justify-content: center; }
+      header nav { flex: 1 1 auto; justify-content: center; }
+    }
+    @media (min-width: 1901px) {
+      header nav { display: flex; }
       .header-cta { flex: 0 0 auto; }
     }
     .header-cta .btn-primary { line-height: 1.25; }
     nav ul { gap: 16px; }
     .brand-sub { font-size: 12.5px; }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    #blog p, #blog h2, #blog h3, .blog-card h3, .blog-card p { overflow-wrap: anywhere; word-break: normal; }
+    #blog { overflow-x: hidden; }
+    @media (max-width: 1024px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) { .blog-grid { grid-template-columns: 1fr; } }
+    header nav a { white-space: nowrap; }
+    .brand-blog { display: none; max-width: 190px; white-space: normal; line-height: 1.3; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--primary); text-decoration: none; border-bottom: 2px solid var(--tertiary); padding-bottom: 1px; }
+    .brand-blog:hover { color: var(--primary-dark); }
+    .blog-empty { text-align: center; color: var(--muted); padding: 40px 0; }
+    .blog-card { display: block; text-decoration: none; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .blog-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .blog-card .body { padding: 20px 22px 24px; }
+    .blog-card .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tertiary-dark); }
+    .blog-card h3 { font-size: 20px; margin: 8px 0; color: var(--primary-dark); }
+    .blog-card p { margin: 0; color: var(--muted); font-size: 15px; }
     nav a:hover { color: var(--tertiary-dark); }
     .header-cta { display: flex; gap: 12px; align-items: center; }
 .social-header { display: inline-flex; border-radius: 50%; transition: transform .2s ease; }
@@ -408,11 +428,11 @@
       .doc-head h3 { font-size: 24px; }
     }
 
-    @media (max-width: 1400px) and (min-width: 769px) {
+    @media (max-width: 1024px) and (min-width: 769px) {
       nav { display: none; }
       .menu-toggle { display: block; }
       nav.open {
-        display: block; position: absolute; top: 100px; left: 0; right: 0;
+        display: block; position: absolute; top: 116px; left: 0; right: 0;
         background: var(--white); border-bottom: 1px solid var(--line); padding: 16px 24px;
       }
       nav.open ul { flex-direction: column; gap: 14px; }
@@ -545,6 +565,32 @@
       .why-grid .feature-card { grid-template-columns: 52px 1fr; gap: 0 16px; }
       .why-grid .feature-card .icon-badge { width: 46px; height: 46px; font-size: 22px; }
     }
+
+    /* ---- Desktop header: logo and actions on row 1, evenly spaced links on row 2 ---- */
+    @media (min-width: 1025px) {
+      header .nav-wrap {
+        display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto;
+        align-items: center; height: auto; max-width: 1400px; gap: 0 24px; padding-top: 14px;
+      }
+      header .brand { grid-column: 1; grid-row: 1; flex: 0 0 auto; }
+      header .header-cta { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+      header nav { grid-column: 1 / -1; grid-row: 2; display: block; margin-top: 14px; border-top: 1px solid var(--line); padding: 12px 0 14px; flex: none; justify-content: initial; }
+      header nav ul { display: flex; justify-content: space-between; align-items: center; gap: 0; width: 100%; }
+      header nav a { font-size: 16px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+      header nav a.nav-two-line { white-space: nowrap; line-height: 1.25; text-align: center; }
+      header .menu-toggle { display: none; }
+      header .brand-sub { white-space: nowrap; max-width: none; font-size: 14px; }
+      header .brand-name { font-size: 22px; }
+      header .header-cta .btn-outline { display: inline-block; }
+      header .header-cta .btn { padding: 12px 20px; font-size: 15px; }
+      header .social-header svg { width: 40px; height: 40px; }
+    }
+    @media (min-width: 1025px) and (max-width: 1280px) {
+      header nav a { font-size: 14.5px; }
+      header .brand-sub { white-space: normal; max-width: 200px; line-height: 1.3; }
+      header .header-cta { gap: 8px; }
+      header .header-cta .btn { padding: 11px 14px; font-size: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -567,6 +613,7 @@
           <li><a href="#doctors">Our Doctors</a></li>
           <li><a href="#reviews">Patient Reviews</a></li>
           <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#blog" class="nav-two-line">Your dental questions,<br>answered</a></li>
           <li><a href="#contact">Contact Us</a></li>
         </ul>
       </nav>
@@ -1008,6 +1055,19 @@
       </div>
     </section>
 
+    <section class="section" id="blog" style="background:#fff;">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Blog</span>
+          <h2>Your dental questions, answered</h2>
+          <p>Simple, clear articles from our specialists on everyday dental care, treatments and what to expect.</p>
+        </div>
+        <div class="blog-grid" id="blogGrid">
+          <p class="blog-empty">Articles will be listed here soon.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. FAQ -->
     <section class="section" id="faq" style="background:#fff;">
       <div class="container">
@@ -1121,6 +1181,7 @@
       </div>
     </section>
 
+    <!-- Blog: articles are listed from BLOG_POSTS below -->
     <!-- 8. Contact & Location -->
     <section class="section" id="contact">
       <div class="container contact-grid">
@@ -1201,6 +1262,7 @@
             <li><a href="#doctors">Our Doctors</a></li>
             <li><a href="#reviews">Patient Reviews</a></li>
             <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#blog" class="nav-two-line">Your dental questions,<br>answered</a></li>
             <li><a href="#contact">Contact Us</a></li>
           </ul>
         </div>
@@ -1239,6 +1301,21 @@
   <script>
     // Gallery: list photo file names here once you upload them
     const GALLERY_PHOTOS = [];
+    // Blog articles: add one object per article, e.g.
+    // { title: "...", tag: "Dental Health", summary: "...", image: "blog-1.jpg", url: "blog-1.html" }
+    const BLOG_POSTS = [];
+    const blogGrid = document.getElementById("blogGrid");
+    if (BLOG_POSTS.length) {
+      blogGrid.innerHTML = "";
+      BLOG_POSTS.forEach(function (post) {
+        const card = document.createElement("a");
+        card.className = "blog-card";
+        card.href = post.url;
+        card.innerHTML = '<img src="' + post.image + '" alt="' + post.title + '" loading="lazy">' +
+          '<div class="body"><div class="tag">' + post.tag + '</div><h3>' + post.title + '</h3><p>' + post.summary + '</p></div>';
+        blogGrid.appendChild(card);
+      });
+    }
     const galleryGrid = document.getElementById("galleryGrid");
     if (GALLERY_PHOTOS.length) {
       galleryGrid.innerHTML = "";
