@@ -128,6 +128,8 @@
     .hero { padding: 72px 0 80px; }
     .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
     .hero-text h1 span { color: var(--tertiary-dark); }
+    .hero-text h1.hero-welcome { font-size: clamp(40px, 5.2vw, 64px); line-height: 1.1; margin-bottom: 14px; }
+    .hero-text .hero-tagline { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: var(--tertiary-dark); margin: 0 0 22px; }
     .hero-text p { font-size: 17px; margin: 20px 0 32px; max-width: 560px; }
     .ctas { display: flex; gap: 16px; flex-wrap: wrap; }
     .trust-list { display: grid; gap: 12px; margin-top: 32px; }
@@ -240,6 +242,9 @@
       padding: 18px 20px; border-radius: 12px; margin-bottom: 14px; border: 1px solid var(--line);
     }
     .contact-line .icon-badge { margin: 0; width: 44px; height: 44px; flex-shrink: 0; }
+    .tap-link { color: inherit; text-decoration: none; cursor: pointer; transition: transform .2s ease, opacity .2s ease; }
+    a.contact-line.tap-link:hover, a.contact-line.tap-link:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .info-row a.tap-link:hover { text-decoration: underline; }
     .contact-line small { display: block; color: var(--muted); font-size: 13px; }
     .contact-line strong { font-size: 16px; }
 
@@ -502,6 +507,8 @@
     .review-card:nth-child(1) { background: linear-gradient(165deg, #CDEFE3 0%, #FFFFFF 62%); }
     .review-card:nth-child(2) { border-top-color: var(--tertiary); background: linear-gradient(165deg, #FBE3B0 0%, #FFFFFF 62%); }
     .review-card:nth-child(3) { border-top-color: #3E7CB1; background: linear-gradient(165deg, #CFE3F6 0%, #FFFFFF 62%); }
+    .review-card:nth-child(4) { background: linear-gradient(165deg, #CDEFE3 0%, #FFFFFF 62%); }
+    .review-card:nth-child(5) { border-top-color: var(--tertiary); background: linear-gradient(165deg, #FBE3B0 0%, #FFFFFF 62%); }
     .review-card .reviewer strong { color: var(--ink); }
 
     /* Contact: same dark base as the footer */
@@ -578,8 +585,8 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-text">
-          <span class="eyebrow">Welcome to Cute Smiles</span>
-          <h1>Crafting Smiles with <span>Care!</span></h1>
+          <h1 class="hero-welcome">Welcome to Cute Smiles</h1>
+          <p class="hero-tagline">Crafting Smiles with Care!</p>
           <p>Gentle, modern dental care for the whole family, from routine check-ups to advanced implant and orthodontic treatments.</p>
           <div class="ctas">
             <a class="btn btn-primary" href="#appointment">Book an Appointment</a>
@@ -965,6 +972,16 @@
             <blockquote>"Great experience at the clinic. I would recommend this place as all treatments are done by the specialists. Go to place for crowns, implants and also braces alignment."</blockquote>
             <div class="reviewer"><strong>Roshini</strong><span>Family Care Patient</span></div>
           </div>
+          <div class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>"I had my wisdom tooth removed and Dr. Bhavana exhibited sheer dedication to her profession. Right from explaining about the procedure and follow up after the surgery until removal of the sutures, she did a great job. Moreover the cost too was very much reasonable. Thank you doctor."</blockquote>
+            <div class="reviewer"><strong>Kanchana</strong><span>Wisdom Tooth Patient</span></div>
+          </div>
+          <div class="review-card">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>"I was incredibly nervous about a dental implant but Dr Praveen and Dr. Bhavana the team at Cute smile Family clinic at Hasthinapursm made the entire process seamless. They explain every step surgery upfront and the procedure itself was completely pain-free. The implant look like a natural tooth. If you hesitant about inplant surgeon. I highly recommend this clinic."</blockquote>
+            <div class="reviewer"><strong>Bas Baskaran</strong><span>Dental Implant Patient</span></div>
+          </div>
         </div>
         <div class="reviews-more">
           <a class="reviews-more-btn" href="https://www.google.com/maps/place/CUTE+SMILES+FAMILY+DENTAL+CLINIC+AND+IMPLANT+CENTRE+-+HASTHINAPURAM+(CHROMEPET)/@12.9404032,79.8450879,11z/data=!4m12!1m2!2m1!1scute+smiles+family+dental+clinic!3m8!1s0x3a525f6990a3207b:0x7f872e23a3fb108b!8m2!3d12.9404032!4d80.1499585!9m1!1b1!15sCiBjdXRlIHNtaWxlcyBmYW1pbHkgZGVudGFsIGNsaW5pY1oiIiBjdXRlIHNtaWxlcyBmYW1pbHkgZGVudGFsIGNsaW5pY5IBDWRlbnRhbF9jbGluaWOaAURDaTlEUVVsUlFVTnZaRU5vZEhsalJqbHZUMnRSTTFkdVJuSmtNMmhGWVhwU2VsVlZiekZOUlhSYVdXMWtURlpYWXhBQuABAPoBBAhsEDs!16s%2Fg%2F11fcs6ynf0?entry=ttu&amp;g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Read more Google reviews <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
@@ -1042,14 +1059,14 @@
           <span class="eyebrow">Appointment Scheduling</span>
           <h2>Let's Take the First Step Towards a Healthier Smile!</h2>
           <p>Have a dental concern or simply looking to improve your smile? We're here to help. Share your details with us, and our team will get in touch to understand your concerns and help you schedule an appointment at your convenience.</p>
-          <div class="contact-line">
+          <a class="contact-line tap-link" href="tel:+918610767124" aria-label="Call Cute Smiles on 8610767124">
             <div class="icon-badge">&#128222;</div>
             <div><small>Call us directly</small><strong>8610767124</strong></div>
-          </div>
-          <div class="contact-line">
+          </a>
+          <a class="contact-line tap-link" href="https://api.whatsapp.com/send/?phone=918610767124&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" aria-label="Chat with Cute Smiles on WhatsApp">
             <div class="icon-badge">&#128172;</div>
             <div><small>Chat on WhatsApp</small><strong>8610767124</strong></div>
-          </div>
+          </a>
           <div class="contact-line">
             <div class="icon-badge">&#128337;</div>
             <div><small>Clinic timings</small><strong>Mon – Sat: 9:30 AM – 1:30 PM<br>4:30 PM – 8:30 PM</strong></div>
@@ -1118,10 +1135,10 @@
             </div>
           </div>
           <div class="info-row">
-            <div class="icon-badge">&#128222;</div>
+            <a class="icon-badge tap-link" href="tel:+918610767124" aria-label="Call Cute Smiles">&#128222;</a>
             <div>
               <h3>Phone &amp; WhatsApp</h3>
-              <p>8610767124</p>
+              <p><a class="tap-link" href="tel:+918610767124">8610767124</a></p>
             </div>
           </div>
           <div class="info-row">
