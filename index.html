@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -123,8 +123,8 @@
     .header-cta .btn-primary { line-height: 1.25; }
     nav ul { gap: 16px; }
     .brand-sub { font-size: 12.5px; }
-    .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    #blog p, #blog h2, #blog h3, .blog-card h3, .blog-card p { overflow-wrap: anywhere; word-break: normal; }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; grid-auto-rows: 1fr; }
+    #blog p, #blog h2, #blog h3, .blog-card h3 { overflow-wrap: anywhere; word-break: normal; }
     #blog { overflow-x: hidden; }
     @media (max-width: 1024px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 768px) { .blog-grid { grid-template-columns: 1fr; } }
@@ -132,12 +132,11 @@
     .brand-blog { display: none; max-width: 190px; white-space: normal; line-height: 1.3; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--primary); text-decoration: none; border-bottom: 2px solid var(--tertiary); padding-bottom: 1px; }
     .brand-blog:hover { color: var(--primary-dark); }
     .blog-empty { text-align: center; color: var(--muted); padding: 40px 0; }
-    .blog-card { display: block; text-decoration: none; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-    .blog-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-    .blog-card .body { padding: 20px 22px 24px; }
-    .blog-card .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tertiary-dark); }
-    .blog-card h3 { font-size: 20px; margin: 8px 0; color: var(--primary-dark); }
-    .blog-card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .blog-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 24px; box-shadow: var(--shadow); }
+    .blog-num { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--tertiary-dark); }
+    .blog-card h3 { font-size: 19px; line-height: 1.4; margin: 10px 0 18px; color: var(--primary-dark); flex: 1; }
+    .blog-learn { align-self: flex-start; background: none; border: 0; cursor: pointer; font-family: inherit; padding: 0; font-weight: 700; font-size: 15px; color: var(--primary); text-decoration: none; border-bottom: 2px solid var(--tertiary); padding-bottom: 2px; }
+    .blog-learn:hover { color: var(--primary-dark); }
     nav a:hover { color: var(--tertiary-dark); }
     .header-cta { display: flex; gap: 12px; align-items: center; }
 .social-header { display: inline-flex; border-radius: 50%; transition: transform .2s ease; }
@@ -591,6 +590,53 @@
       header .header-cta { gap: 8px; }
       header .header-cta .btn { padding: 11px 14px; font-size: 14px; }
     }
+
+    /* Article pop-up opened from the blog list */
+    .article-dialog { margin: auto; inset: 0; border: 0; border-radius: 20px; padding: 0; width: min(780px, calc(100% - 32px)); max-height: calc(100vh - 48px); background: #fff; color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,0.25); }
+    .article-dialog::backdrop { background: rgba(14,58,99,0.45); }
+    .ad-wrap { padding: 40px 44px 36px; position: relative; }
+    .ad-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 26px; line-height: 1; cursor: pointer; color: var(--primary-dark); }
+    .ad-close:hover { background: var(--sage-light); }
+    .ad-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary-dark); background: var(--sage-light); border: 1px solid var(--secondary); border-radius: 999px; padding: 6px 14px; margin-bottom: 16px; }
+    .article-dialog h2 { font-size: 30px; line-height: 1.22; color: var(--primary-dark); margin: 0 0 12px; padding-right: 40px; text-align: left; }
+    .ad-sub { color: var(--muted); font-size: 17px; margin: 0 0 16px; }
+    .ad-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+    .ad-hero { margin: 0 0 28px; }
+    .ad-hero img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); display: block; }
+    .ad-body { font-size: 16.5px; line-height: 1.75; }
+    .ad-body p { margin: 0 0 16px; }
+    .ad-body .lead { font-size: 18px; }
+    .ad-body h2 { font-size: 22px; margin: 28px 0 12px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--primary-dark); text-align: left; }
+    .ad-body h2 .num { display: block; font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--tertiary-dark); margin-bottom: 4px; }
+    .ad-body ol, .ad-body ul { margin: 0 0 18px; padding-left: 0; list-style: none; }
+    .ad-body li { position: relative; padding-left: 34px; margin-bottom: 10px; }
+    .ad-body ol { counter-reset: step; }
+    .ad-body ol li { counter-increment: step; }
+    .ad-body ol li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--sage-light); color: var(--primary-dark); font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+    .ad-body ul li::before { content: ""; position: absolute; left: 8px; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+    .ad-body .callout { background: var(--sage-light); border-left: 4px solid var(--primary); border-radius: 12px; padding: 18px 22px; margin: 24px 0; }
+    .ad-body .callout strong { display: block; color: var(--primary-dark); margin-bottom: 4px; }
+    .ad-body .callout p { margin: 0; }
+    .ad-cta { margin-top: 32px; background: var(--primary-dark); color: #fff; border-radius: 16px; padding: 28px 26px; text-align: center; }
+    .ad-cta h3 { font-size: 22px; color: #fff; margin: 0 0 12px; font-family: "Playfair Display", Georgia, serif; }
+    .ad-cta p { color: rgba(255,255,255,0.9); margin: 0 auto 12px; max-width: 520px; font-size: 15.5px; }
+    .ad-cta .ad-tagline { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: #F2C872; font-size: 17px; }
+    .ad-cta .ad-book { font-weight: 700; font-size: 17px; margin-bottom: 0; }
+    .ad-cta .ad-book a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .ad-foot { text-align: center; margin-top: 24px; }
+    .ad-faq { display: inline-block; text-decoration: none; font-weight: 700; color: #fff; background: var(--primary); padding: 13px 26px; border-radius: 999px; }
+    .ad-faq:hover { background: var(--primary-dark); }
+    @media (max-width: 768px) {
+      .ad-wrap { padding: 36px 20px 28px; }
+      .article-dialog h2 { font-size: 24px; }
+      .ad-body { font-size: 16px; }
+    }
+    .ad-end { margin-top: 28px; padding: 24px; border-radius: 14px; background: #EAF4FB; border: 1px solid #CFE3F2; }
+    .ad-end h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; color: var(--primary); margin: 0 0 10px; }
+    .ad-end p { margin: 0 0 12px; line-height: 1.7; color: var(--ink); }
+    .ad-end .ad-visit { font-weight: 600; }
+    .ad-end .ad-tagline { font-weight: 700; color: var(--primary); }
+    .ad-end a { color: var(--primary); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -634,7 +680,7 @@
         <div class="hero-text">
           <h1 class="hero-welcome">Welcome to Cute Smiles</h1>
           <p class="hero-tagline">Crafting Smiles with Care!</p>
-          <p>Gentle, modern dental care for the whole family, from routine check-ups to advanced implant and orthodontic treatments.</p>
+          <p>Comprehensive Dental Care and Advanced Smile Solutions. Personalised treatments by MDS-qualified specialists in Orthodontics, Aligners, Prosthodontics and Implantology.</p>
           <div class="ctas">
             <a class="btn btn-primary" href="#appointment">Book an Appointment</a>
             <a class="btn btn-outline" href="#treatments">Explore Treatments</a>
@@ -1059,12 +1105,11 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Blog</span>
-          <h2>Your dental questions, answered</h2>
-          <p>Simple, clear articles from our specialists on everyday dental care, treatments and what to expect.</p>
+          <h2>A Little Knowledge Goes a Long Way in Dental Care</h2>
+          <p>Explore easy-to-understand dental guides, treatment insights and expert tips to make informed decisions about your oral health.</p>
         </div>
         <div class="blog-grid" id="blogGrid">
-          <p class="blog-empty">Articles will be listed here soon.</p>
-        </div>
+          </div>
       </div>
     </section>
 
@@ -1298,24 +1343,214 @@
     </div>
   </footer>
 
+  <dialog id="articleDialog" class="article-dialog" aria-labelledby="adTitle">
+    <div class="ad-wrap">
+      <button type="button" class="ad-close" aria-label="Close article">&times;</button>
+      <span class="ad-tag" id="adTag">Dental Health</span>
+      <h2 id="adTitle"></h2>
+      <p class="ad-sub">Our specialists explain this in simple terms.</p>
+      <div class="ad-meta"><span>Reading time: a few minutes</span><span>Dental Health</span><span>Cute Smiles Dental Team</span></div>
+      <figure class="ad-hero" id="adHero" hidden><img id="adImg" src="" alt="Patient holding her cheek in pain"></figure>
+      <div class="ad-body" id="adBody"></div>
+      <div class="ad-cta">
+        <h3>Still have questions about your dental health?</h3>
+        <p>Every smile is different, and the right treatment begins with the right diagnosis. Visit Cute Smiles Family Dental Clinic and Implant Centre for personalised dental care.</p>
+        <p class="ad-tagline">Crafting Smiles with Care!</p>
+        <p class="ad-book">Book your appointment today: <a href="tel:+918610767124">8610767124</a></p>
+      </div>
+      <div class="ad-foot"><a href="#faq" class="ad-faq">Explore more dental FAQs</a></div>
+    </div>
+  </dialog>
+
   <script>
     // Gallery: list photo file names here once you upload them
     const GALLERY_PHOTOS = [];
-    // Blog articles: add one object per article, e.g.
-    // { title: "...", tag: "Dental Health", summary: "...", image: "blog-1.jpg", url: "blog-1.html" }
-    const BLOG_POSTS = [];
+    // Blog articles: one object per article. Each card links to its article page.
+    const BLOG_POSTS = [
+  {
+    "title": "Why does my tooth hurt? Should I be worried?",
+    "body": "<p class=\"lead\">Tooth pain is something most of us experience at some point. It might start as mild discomfort while eating, a sudden sharp sensation when you drink something cold, or a persistent ache that keeps you awake at night.</p>\n<p>But what exactly causes tooth pain? And does every toothache mean you need a root canal?</p>\n<h2><span class=\"num\">01</span>What are the common causes of tooth pain?</h2>\n<ol><li><strong>Dental cavities.</strong> Bacteria gradually damage the outer layers of the tooth and cavities develop. Early cavities often cause no symptoms, but deeper ones can cause sensitivity and pain.</li>\n<li><strong>Tooth sensitivity.</strong> A sharp sensation when you eat ice cream or drink something cold can be caused by exposed dentin, enamel wear or gum recession.</li>\n<li><strong>Dental infection.</strong> When bacteria reach the innermost part of the tooth, the dental pulp, an infection can develop. This may cause persistent pain, swelling or discomfort while biting.</li>\n<li><strong>Cracked or damaged teeth.</strong> Even a small crack can cause pain while chewing or biting, and it is sometimes not easy to see.</li>\n</ol><h2><span class=\"num\">02</span>Does every toothache need a root canal?</h2>\n<p>Not at all. The treatment depends on the cause and how badly the tooth is affected.</p>\n<ul><li>Some cavities need only a simple filling.</li>\n<li>Deeper infections may need root canal treatment, which aims to save the natural tooth.</li>\n<li>In some cases, extraction may be necessary if the tooth cannot be saved.</li>\n</ul>\n<h2><span class=\"num\">03</span>When should you visit a dentist?</h2>\n<p>Do not ignore tooth pain, especially if it lasts, gets worse, or comes with swelling, fever or pain when you bite. Early assessment usually means simpler treatment.</p>\n<div class=\"callout\"><strong>Seek urgent medical care</strong><p>Facial swelling, difficulty swallowing or difficulty breathing needs urgent medical attention. Do not wait for a routine appointment in these cases.</p>\n</div>\n<h2><span class=\"num\">04</span>Your takeaway</h2>\n<p>Tooth pain is your body asking for attention. Many causes are simple to treat when they are found early, and a visit to the dentist can usually give you a clear answer and a plan. Please do not wait until the pain becomes severe.</p>",
+    "image": "tooth-pain.jpg"
+  },
+  {
+    "title": "I don't have any tooth pain. Can I still have cavities?",
+    "headline": "I Don't Have Any Tooth Pain. Can I Still Have Cavities?",
+    "category": "Dental Health",
+    "subtitle": "Why cavities can develop silently and why regular dental check-ups are important even when your teeth feel perfectly fine.",
+    "meta": ["Reading time: 2 min read", "Dental Health", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">Just because it doesn't hurt doesn't mean everything is fine!</p>\n<h2>Many people visit a dentist only when they experience tooth pain. But did you know that cavities can develop without causing any noticeable discomfort?</h2>\n<p>Tooth decay is a gradual process, and by the time you start experiencing pain, the damage may already have progressed significantly.</p>\n<h2>Why don't all cavities cause pain?</h2>\n<h3><span class=\"num\">1</span>Early-stage cavities</h3>\n<p>When decay first affects the enamel, the outermost protective layer of your tooth, it usually does not cause pain because enamel does not contain nerves.</p>\n<h3><span class=\"num\">2</span>Deeper cavities</h3>\n<p>As decay progresses towards the inner layers of the tooth, you may start experiencing sensitivity to cold, sweets or pressure while chewing.</p>\n<h3><span class=\"num\">3</span>Advanced tooth decay</h3>\n<p>If the decay reaches the dental pulp, which contains nerves and blood vessels, it can cause severe pain and infection.</p>\n<h2>How can you identify a cavity without pain?</h2>\n<p>Some possible signs include:</p>\n<ul><li>White, brown or black spots on your teeth.</li>\n<li>Food frequently getting stuck in the same area.</li>\n<li>Visible holes or rough surfaces.</li>\n<li>Occasional sensitivity.</li>\n</ul>\n<p>However, many early cavities have no visible signs and may only be detected during a dental examination or X-ray.</p>\n<h2>Can cavities be treated before they start hurting?</h2>\n<p>Absolutely! Early decay may sometimes be managed with fluoride-based preventive care, while established cavities usually require a filling. The earlier they are detected, the simpler the treatment is likely to be.</p>\n<div class=\"ad-end\"><h3>Don't wait for pain to remind you about your teeth!</h3>\n<p>Regular dental check-ups help detect problems early and protect your natural teeth.</p>\n<p class=\"ad-visit\">Visit Cute Smiles Family Dental Clinic and Implant Centre for a routine dental examination.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-02.jpg",
+    "ending": true
+  },
+  {
+    "title": "Why do my teeth hurt when I drink something cold or eat ice cream?",
+    "headline": "Why Do My Teeth Hurt When I Drink Something Cold?",
+    "category": "Dental Health",
+    "subtitle": "Understanding tooth sensitivity, its common causes and when that sudden zing could indicate something more serious.",
+    "meta": ["Reading time: 2 min read", "Dental Health", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">Does drinking cold water or eating ice cream give you a sudden shock in your teeth?</p>\n<p>That sharp, uncomfortable sensation is commonly known as tooth sensitivity. While occasional sensitivity may seem harmless, persistent discomfort could indicate an underlying dental problem.</p>\n<h2>Why do teeth become sensitive?</h2>\n<h3><span class=\"num\">1</span>Enamel wear</h3>\n<p>Enamel protects the underlying tooth structure. When it wears down due to aggressive brushing, acidic foods or other factors, the sensitive inner layer becomes exposed.</p>\n<h3><span class=\"num\">2</span>Gum recession</h3>\n<p>When gums move away from the teeth, the underlying root surface becomes exposed. Unlike the crown of your tooth, the root does not have a protective enamel covering.</p>\n<h3><span class=\"num\">3</span>Dental cavities</h3>\n<p>A cavity can expose the inner layers of the tooth and trigger sensitivity, particularly to cold, sweet or hot foods.</p>\n<h3><span class=\"num\">4</span>Cracked teeth</h3>\n<p>Small cracks can allow external stimuli to reach sensitive tooth structures, sometimes causing sharp pain while biting.</p>\n<h2>How can you reduce tooth sensitivity?</h2>\n<ul><li>Use a soft-bristled toothbrush.</li>\n<li>Avoid brushing aggressively.</li>\n<li>Consider a desensitising toothpaste recommended by your dentist.</li>\n<li>Reduce frequent consumption of acidic foods and drinks.</li>\n<li>Maintain regular dental check-ups.</li>\n</ul>\n<h2>When should you be concerned?</h2>\n<p>If sensitivity persists, affects only one tooth, causes spontaneous pain or worsens over time, it is important to get it examined. Not all sensitivity is caused by enamel wear.</p>\n<div class=\"ad-end\"><h3>Don't let tooth sensitivity interfere with your everyday life!</h3>\n<p>Identifying the cause is the first step towards finding the right solution.</p>\n<p class=\"ad-visit\">Visit Cute Smiles Family Dental Clinic and Implant Centre for a dental evaluation.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-03.jpg",
+    "ending": true
+  },
+  {
+    "title": "Why do my gums bleed when I brush? Is it normal?",
+    "headline": "Why Do My Gums Bleed When I Brush?",
+    "category": "Gum Care",
+    "subtitle": "Is bleeding while brushing normal? Understand what your gums might be trying to tell you.",
+    "meta": ["Reading time: 2 min read", "Gum Care", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">Have you ever noticed blood on your toothbrush or while spitting out toothpaste?</p>\n<p>Many people assume that occasional gum bleeding is normal, especially when brushing or flossing. However, healthy gums should not bleed regularly during routine oral hygiene.</p>\n<h2>What causes gum bleeding?</h2>\n<h3><span class=\"num\">1</span>Plaque accumulation</h3>\n<p>Plaque is a sticky layer of bacteria that builds up on teeth. When it accumulates around the gum line, it can cause inflammation and bleeding.</p>\n<h3><span class=\"num\">2</span>Gingivitis</h3>\n<p>This is the early stage of gum disease. The gums may appear red, swollen and bleed easily during brushing.</p>\n<h3><span class=\"num\">3</span>Periodontitis</h3>\n<p>If gum inflammation progresses, it can damage the supporting tissues and bone around the teeth. This may eventually cause gum recession and tooth mobility.</p>\n<h3><span class=\"num\">4</span>Aggressive brushing</h3>\n<p>Using excessive force or a hard-bristled toothbrush can irritate the gums and contribute to bleeding.</p>\n<h2>How can you keep your gums healthy?</h2>\n<ul><li>Brush twice daily using a soft-bristled toothbrush.</li>\n<li>Clean between your teeth regularly.</li>\n<li>Avoid skipping areas that tend to bleed.</li>\n<li>Get professional scaling when recommended.</li>\n<li>Maintain regular dental examinations.</li>\n</ul>\n<h2>Should you stop brushing when your gums bleed?</h2>\n<p>No. Avoiding the area can allow more plaque to accumulate. Instead, use a gentle brushing technique and get the underlying cause evaluated.</p>\n<p>Persistent bleeding, swelling or loose teeth should not be ignored.</p>\n<div class=\"ad-end\"><h3>Healthy gums are an important part of a healthy smile!</h3>\n<p>Early treatment can help prevent gum disease from progressing.</p>\n<p class=\"ad-visit\">Visit Cute Smiles Family Dental Clinic and Implant Centre for professional gum care.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-04.jpg",
+    "ending": true
+  },
+  {
+    "title": "What exactly is a root canal treatment? Will I lose my tooth?",
+    "headline": "What Exactly Is a Root Canal Treatment? Will I Lose My Tooth?",
+    "category": "Root Canal Treatment",
+    "subtitle": "Everything you need to know about saving an infected tooth through root canal treatment.",
+    "meta": ["Reading time: 2 min read", "Root Canal Treatment", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">Hearing the words \"root canal\" can make anyone nervous!</p>\n<p>Root canal treatment often sounds intimidating, but it is actually a procedure designed to save your natural tooth when the inner pulp becomes infected or irreversibly damaged.</p>\n<h2>What happens inside a tooth?</h2>\n<p>Every tooth has an inner space containing dental pulp, which consists of nerves, blood vessels and connective tissue. Deep cavities, cracks or injuries can damage this tissue and lead to inflammation or infection.</p>\n<h2>How is a root canal treatment performed?</h2>\n<h3><span class=\"num\">1</span>Examination and diagnosis</h3>\n<p>Your dentist examines the affected tooth and may take an X-ray to assess the extent of the infection.</p>\n<h3><span class=\"num\">2</span>Removal of infected pulp</h3>\n<p>The damaged pulp tissue is carefully removed from inside the tooth under local anaesthesia.</p>\n<h3><span class=\"num\">3</span>Cleaning and disinfection</h3>\n<p>The root canals are cleaned, shaped and disinfected to eliminate bacteria.</p>\n<h3><span class=\"num\">4</span>Sealing the canals</h3>\n<p>The cleaned canals are filled with a suitable material and sealed to prevent reinfection.</p>\n<h3><span class=\"num\">5</span>Final restoration</h3>\n<p>A crown may be recommended to protect the remaining tooth structure and restore its function, particularly when significant tooth structure has been lost.</p>\n<h2>Is root canal treatment painful?</h2>\n<p>With modern techniques and appropriate local anaesthesia, the procedure is generally comfortable. The purpose of the treatment is to relieve pain caused by the infected pulp, not to create more pain.</p>\n<h2>Can a root canal-treated tooth last for years?</h2>\n<p>Yes! With proper restoration, good oral hygiene and regular dental visits, a root canal-treated tooth can function for many years.</p>\n<div class=\"ad-end\"><h3>Save your natural tooth whenever possible!</h3>\n<p>Root canal treatment can help preserve a tooth that might otherwise need extraction.</p>\n<p class=\"ad-visit\">Visit Cute Smiles Family Dental Clinic and Implant Centre to understand whether your tooth can be saved.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-05.jpg",
+    "ending": true
+  },
+  {
+    "title": "What is a dental implant? Is it like getting an artificial tooth?",
+    "headline": "What Is a Dental Implant? Is It Like Getting an Artificial Tooth?",
+    "category": "Dental Implants",
+    "subtitle": "A simple guide to dental implants, how they work and how they help replace missing teeth.",
+    "meta": ["Reading time: 2 min read", "Dental Implants", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">Missing a tooth can affect more than just your smile!</p>\n<p>A missing tooth can make chewing difficult, affect appearance and sometimes allow neighbouring teeth to shift over time. Dental implants are one of the most reliable options available for replacing missing teeth.</p>\n<h2>What exactly is a dental implant?</h2>\n<p>A dental implant is a small post, usually made of titanium or another biocompatible material, that is placed inside the jawbone to act as an artificial tooth root.</p>\n<p>Once the implant integrates with the surrounding bone, a custom-made crown is attached to it to replace the visible portion of the missing tooth.</p>\n<h2>How does the implant procedure work?</h2>\n<h3><span class=\"num\">1</span>Initial evaluation</h3>\n<p>Your dentist assesses your oral health, bone availability and medical history. X-rays or 3D scans may be required.</p>\n<h3><span class=\"num\">2</span>Implant placement</h3>\n<p>The implant is surgically placed into the jawbone under appropriate anaesthesia.</p>\n<h3><span class=\"num\">3</span>Healing and integration</h3>\n<p>Over the following months, the implant gradually integrates with the surrounding bone. This process is called osseointegration.</p>\n<h3><span class=\"num\">4</span>Crown placement</h3>\n<p>Once adequate healing and stability are confirmed, an artificial tooth is attached to the implant.</p>\n<h2>Does getting a dental implant hurt?</h2>\n<p>The procedure is performed under local anaesthesia, so pain during placement is generally well controlled. Mild discomfort, swelling or soreness may occur afterwards and can usually be managed with prescribed medication.</p>\n<h2>How long do dental implants last?</h2>\n<p>Implants can last many years, sometimes decades, with proper planning, maintenance and regular dental visits. However, their longevity depends on factors such as oral hygiene, gum health, smoking and overall health.</p>\n<div class=\"ad-end\"><h3>Missing teeth don't have to stay missing!</h3>\n<p>Dental implants can restore chewing function, appearance and confidence when appropriately planned.</p>\n<p class=\"ad-visit\">Explore your tooth replacement options at Cute Smiles Family Dental Clinic and Implant Centre.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-06.jpg",
+    "ending": true
+  },
+  {
+    "title": "What is the difference between braces and clear aligners? Which one is better?",
+    "headline": "Braces vs Clear Aligners – Which One Is Better for Me?",
+    "category": "Orthodontic Care",
+    "subtitle": "Understanding the difference between traditional braces and clear aligners before choosing your smile transformation journey.",
+    "meta": ["Reading time: 2 min read", "Orthodontic Care", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">Want straighter teeth but confused between braces and aligners?</p>\n<p>With advancements in orthodontics, there are now different ways to correct irregularly positioned teeth. Two popular options are conventional braces and clear aligners.</p>\n<p>But which one should you choose?</p>\n<h2>What are conventional braces?</h2>\n<p>Braces consist of small brackets attached to the teeth and connected using orthodontic wires. These apply controlled forces to gradually move teeth into their desired positions.</p>\n<p>They are suitable for correcting a wide range of alignment and bite problems, including complex cases.</p>\n<h2>What are clear aligners?</h2>\n<p>Clear aligners are transparent, removable trays custom-made to gradually move teeth. Each set is worn for a prescribed period before progressing to the next set.</p>\n<p>They are popular because they are discreet and can be removed while eating, brushing and flossing.</p>\n<h2>How are they different?</h2>\n<h3><span class=\"num\">1</span>Appearance</h3>\n<p>Clear aligners are less noticeable, while conventional braces are more visible.</p>\n<h3><span class=\"num\">2</span>Removability</h3>\n<p>Braces remain fixed throughout treatment. Aligners can be removed but must be worn for the prescribed duration, usually around 20–22 hours daily.</p>\n<h3><span class=\"num\">3</span>Food restrictions</h3>\n<p>With braces, certain hard and sticky foods should be avoided. Aligners are removed during meals, so there are fewer food restrictions.</p>\n<h3><span class=\"num\">4</span>Treatment suitability</h3>\n<p>Both options can correct many orthodontic problems, but some complex movements may be better managed with braces or require additional orthodontic techniques.</p>\n<h2>Which option gives better results?</h2>\n<p>Neither is universally better. Treatment success depends on the nature of the dental problem, treatment planning and patient compliance.</p>\n<div class=\"ad-end\"><h3>Your smile deserves the right treatment plan!</h3>\n<p>A consultation with an orthodontist helps determine which option is most suitable for your teeth and lifestyle.</p>\n<p class=\"ad-visit\">Explore braces and clear aligner treatment at Cute Smiles Family Dental Clinic and Implant Centre.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-07.jpg",
+    "ending": true
+  },
+  {
+    "title": "Why are my teeth yellow even though I brush twice a day? Can I make them whiter?",
+    "headline": "Why Are My Teeth Yellow Even Though I Brush Twice a Day?",
+    "category": "Smile Aesthetics",
+    "subtitle": "Understanding the reasons behind tooth discolouration and the different ways to achieve a brighter smile.",
+    "meta": ["Reading time: 2 min read", "Smile Aesthetics", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">Brushing regularly, but still not happy with the colour of your teeth?</p>\n<p>You're not alone! Many people assume that brushing twice a day should automatically give them perfectly white teeth. However, natural tooth colour is influenced by several factors beyond oral hygiene.</p>\n<h2>Why do teeth become yellow?</h2>\n<h3><span class=\"num\">1</span>Natural tooth colour</h3>\n<p>Teeth are not naturally pure white. The underlying dentin has a yellowish shade, and variations in enamel thickness influence the overall appearance.</p>\n<h3><span class=\"num\">2</span>Food and beverages</h3>\n<p>Frequent consumption of tea, coffee and certain coloured foods can cause stains to accumulate on the tooth surface.</p>\n<h3><span class=\"num\">3</span>Ageing</h3>\n<p>As we grow older, enamel gradually becomes thinner, making the underlying dentin more visible.</p>\n<h3><span class=\"num\">4</span>Tobacco use</h3>\n<p>Smoking and tobacco products can cause significant staining and also increase the risk of gum disease and oral cancer.</p>\n<h3><span class=\"num\">5</span>Certain medications and dental conditions</h3>\n<p>Some medications and developmental conditions can cause intrinsic discolouration that cannot be corrected by ordinary brushing.</p>\n<h2>How can you make your teeth look brighter?</h2>\n<p>Professional dental cleaning: Helps remove plaque, calculus and many external stains.</p>\n<p>Professional teeth whitening: Uses approved whitening agents to lighten the natural shade of teeth.</p>\n<p>Veneers: Thin restorations placed over the front surfaces of selected teeth to improve their colour, shape and appearance.</p>\n<h2>Is teeth whitening safe?</h2>\n<p>Professional whitening, when appropriately prescribed and monitored by a dentist, is generally safe. Temporary tooth sensitivity or gum irritation may occur. Whitening is not suitable for everyone, and it does not change the colour of existing crowns, veneers or fillings.</p>\n<div class=\"ad-end\"><h3>A brighter smile starts with the right approach!</h3>\n<p>The best cosmetic treatment depends on the reason behind your tooth discolouration.</p>\n<p class=\"ad-visit\">Discover your smile enhancement options at Cute Smiles Family Dental Clinic and Implant Centre.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-08.jpg",
+    "ending": true
+  },
+  {
+    "title": "What is a dental crown? Why can't I just get a filling?",
+    "headline": "What Is a Dental Crown? Why Can't I Just Get a Filling?",
+    "category": "Restorative Dentistry",
+    "subtitle": "Understanding dental crowns, how they protect damaged teeth and when they are recommended over ordinary fillings.",
+    "meta": ["Reading time: 2 min read", "Restorative Dentistry", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">Have you ever wondered why your dentist recommends a cap instead of a simple filling?</p>\n<p>When a tooth is damaged by decay, fracture or previous dental treatment, it needs to be restored. Depending on how much healthy tooth structure remains, your dentist may recommend either a filling or a dental crown.</p>\n<h2>What is a dental crown?</h2>\n<p>A dental crown is a custom-made covering that fits over the visible portion of a tooth. It restores the tooth's shape, size, strength and appearance.</p>\n<h2>When is a dental crown required?</h2>\n<h3><span class=\"num\">1</span>Extensive tooth decay</h3>\n<p>When a large portion of the tooth is damaged by decay, a filling alone may not provide sufficient strength.</p>\n<h3><span class=\"num\">2</span>After root canal treatment</h3>\n<p>Some root canal-treated teeth, especially back teeth with significant structural loss, may require crowns for protection.</p>\n<h3><span class=\"num\">3</span>Broken or cracked teeth</h3>\n<p>A crown may help restore and protect a weakened tooth, depending on the nature and extent of the damage.</p>\n<h3><span class=\"num\">4</span>Cosmetic improvement</h3>\n<p>Crowns may also be used in selected cases to improve the appearance of severely discoloured or malformed teeth.</p>\n<h2>What is the difference between a filling and a crown?</h2>\n<p>A filling replaces the damaged portion of a tooth, while a crown covers the tooth to restore and protect it.</p>\n<p>The choice depends on the amount of healthy tooth structure remaining and the functional demands placed on that tooth.</p>\n<h2>Are dental crowns permanent?</h2>\n<p>Crowns are durable restorations, but they do not last forever. Their lifespan depends on the material, bite forces, oral hygiene and maintenance.</p>\n<div class=\"ad-end\"><h3>Protecting your natural teeth is always important!</h3>\n<p>The right restoration can help preserve tooth function and prevent further structural damage.</p>\n<p class=\"ad-visit\">Visit Cute Smiles Family Dental Clinic and Implant Centre to explore the right restorative option for your teeth.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-09.jpg",
+    "ending": true
+  },
+  {
+    "title": "Are dental treatments painful? I'm scared of visiting a dentist!",
+    "headline": "Are Dental Treatments Painful? I'm Scared of Visiting a Dentist!",
+    "category": "Patient Care",
+    "subtitle": "Addressing dental anxiety and understanding how modern dentistry makes treatments more comfortable.",
+    "meta": ["Reading time: 2 min read", "Patient Care", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">Does the thought of sitting in a dental chair make you nervous?</p>\n<p>Whether it is the sound of dental instruments, fear of injections or a previous unpleasant experience, dental anxiety is more common than you might think.</p>\n<p>But here's the good news: modern dentistry has come a long way in making dental treatments more comfortable.</p>\n<h2>Why do people fear dental treatments?</h2>\n<h3><span class=\"num\">1</span>Fear of pain</h3>\n<p>Many people associate dental procedures with pain, often because of previous experiences or stories they've heard.</p>\n<h3><span class=\"num\">2</span>Fear of injections</h3>\n<p>The thought of receiving local anaesthesia can make some patients uncomfortable, even before the treatment begins.</p>\n<h3><span class=\"num\">3</span>Previous dental experiences</h3>\n<p>An unpleasant experience in the past can make someone hesitant to visit a dentist again.</p>\n<h3><span class=\"num\">4</span>Fear of the unknown</h3>\n<p>Not knowing what will happen during a procedure can create unnecessary anxiety.</p>\n<h2>Are dental treatments painful today?</h2>\n<p>Most routine dental treatments can be performed comfortably using local anaesthesia when required.</p>\n<p>Procedures such as fillings, root canal treatments, extractions and implant placements are carried out using techniques designed to minimise discomfort.</p>\n<p>You may experience pressure, vibrations or mild discomfort during certain procedures, and some soreness can occur afterwards.</p>\n<h2>How can you make your dental visit more comfortable?</h2>\n<ul><li>Tell your dentist about your fears before starting treatment.</li>\n<li>Ask your dentist to explain the procedure beforehand.</li>\n<li>Discuss available options for managing anxiety.</li>\n<li>Avoid postponing treatment until the pain becomes severe.</li>\n</ul>\n<div class=\"ad-end\"><h3>Your comfort matters as much as your dental health!</h3>\n<p>You don't have to let dental anxiety prevent you from taking care of your smile.</p>\n<p class=\"ad-visit\">At Cute Smiles Family Dental Clinic and Implant Centre, we believe in making every dental visit a comfortable and reassuring experience.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-10.jpg",
+    "ending": true
+  },
+  {
+    "title": "Why does my dentist recommend an X-ray when I can already see my teeth?",
+    "headline": "Why Does My Dentist Recommend an X-ray When I Can Already See My Teeth?",
+    "category": "Dental Diagnostics",
+    "subtitle": "Understanding the importance of dental X-rays and the problems they help identify beyond what is visible during a routine examination.",
+    "meta": ["Reading time: 2 min read", "Dental Diagnostics", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">If my teeth look fine, why do I need an X-ray?</p>\n<h2>This is a question many patients ask during their dental appointments. After all, if the dentist can already examine your teeth, what additional information does an X-ray provide?</h2>\n<p>The answer is simple: not everything happening inside your teeth and jaw can be seen with the naked eye.</p>\n<h2>What can a dental X-ray reveal?</h2>\n<h3><span class=\"num\">1</span>Cavities between teeth</h3>\n<p>Decay developing between two adjacent teeth may not be visible during a routine visual examination.</p>\n<h3><span class=\"num\">2</span>Infections around tooth roots</h3>\n<p>X-rays can help identify changes around the root tips that may indicate infection or inflammation.</p>\n<h3><span class=\"num\">3</span>Impacted teeth</h3>\n<p>Teeth that are trapped beneath the gums, such as certain wisdom teeth, can be assessed using dental imaging.</p>\n<h3><span class=\"num\">4</span>Bone loss</h3>\n<p>Dental X-rays help evaluate the supporting bone around teeth, particularly when gum disease is suspected.</p>\n<h3><span class=\"num\">5</span>Treatment planning</h3>\n<p>They provide useful information when planning procedures such as root canal treatment, extractions and dental implants.</p>\n<h2>Are dental X-rays safe?</h2>\n<p>Dental X-rays use ionising radiation, but the amount used in routine dental imaging is generally very low. Dentists follow radiation-safety principles and recommend imaging only when clinically justified.</p>\n<h2>Does everyone need a dental X-ray?</h2>\n<p>No. The type and frequency of X-rays depend on your dental condition, symptoms, history and individual risk factors.</p>\n<div class=\"ad-end\"><h3>Sometimes, the most important dental problems are the ones you cannot see!</h3>\n<p>Dental imaging helps your dentist make a more accurate diagnosis and plan appropriate treatment.</p>\n<p class=\"ad-visit\">Visit Cute Smiles Family Dental Clinic and Implant Centre for a comprehensive dental assessment.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-11.jpg",
+    "ending": true
+  },
+  {
+    "title": "Does professional teeth cleaning damage my enamel or loosen my teeth?",
+    "headline": "Does Professional Teeth Cleaning Damage My Enamel or Loosen My Teeth?",
+    "category": "Preventive Dentistry",
+    "subtitle": "Busting common myths about scaling and understanding why professional dental cleaning is important.",
+    "meta": ["Reading time: 2 min read", "Preventive Dentistry", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">Have you been avoiding teeth cleaning because someone told you it will loosen your teeth?</p>\n<p>This is one of the most common misconceptions about professional dental scaling.</p>\n<p>Many people worry that the ultrasonic instrument used during cleaning damages enamel or creates gaps between teeth. Let's understand what actually happens.</p>\n<h2>What happens during professional teeth cleaning?</h2>\n<p>Over time, plaque accumulates on the teeth and can harden into a deposit called calculus or tartar.</p>\n<p>Unlike ordinary plaque, calculus cannot be removed effectively through regular brushing.</p>\n<p>Professional scaling uses specialised instruments to remove these deposits from the tooth surfaces and around the gum line.</p>\n<h2>Does scaling damage your teeth?</h2>\n<p>No. When performed correctly by a dental professional, scaling removes plaque and calculus without removing healthy tooth enamel.</p>\n<h2>Why do my teeth feel loose after cleaning?</h2>\n<p>In some patients with advanced gum disease, heavy calculus deposits may have been occupying spaces around the teeth and masking existing mobility.</p>\n<p>Once these deposits are removed, pre-existing looseness may become more noticeable. This does not mean scaling caused the underlying bone loss.</p>\n<h2>Will there be gaps between my teeth after scaling?</h2>\n<p>Spaces may appear more noticeable after cleaning because accumulated deposits have been removed. This is particularly common in people who already have gum recession or bone loss.</p>\n<h2>How often should you get your teeth cleaned?</h2>\n<p>The frequency depends on your oral hygiene, gum health and individual risk of plaque and calculus accumulation. Your dentist can recommend an appropriate schedule.</p>\n<div class=\"ad-end\"><h3>Clean teeth and healthy gums go hand in hand!</h3>\n<p>Professional cleaning is an important part of preventing and managing gum disease.</p>\n<p class=\"ad-visit\">Book your professional dental cleaning at Cute Smiles Family Dental Clinic and Implant Centre.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-12.jpg",
+    "ending": true
+  },
+  {
+    "title": "Why do I have bad breath even after brushing my teeth?",
+    "headline": "Why Do I Have Bad Breath Even After Brushing My Teeth?",
+    "category": "Oral Hygiene",
+    "subtitle": "Understanding the causes of persistent bad breath and simple ways to maintain fresh breath throughout the day.",
+    "meta": ["Reading time: 2 min read", "Oral Hygiene", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">Brushing twice a day, but still worried about bad breath?</p>\n<p>Bad breath, medically known as halitosis, is a common concern that can affect confidence and everyday interactions.</p>\n<p>While brushing is essential, it may not always be enough to address the underlying cause.</p>\n<h2>What causes bad breath?</h2>\n<h3><span class=\"num\">1</span>Bacteria on the tongue</h3>\n<p>The tongue can accumulate bacteria, food debris and dead cells, producing unpleasant-smelling compounds.</p>\n<h3><span class=\"num\">2</span>Gum disease</h3>\n<p>Bacterial accumulation around the gums and teeth can contribute to persistent bad breath.</p>\n<h3><span class=\"num\">3</span>Untreated cavities</h3>\n<p>Food particles and bacteria can accumulate in decayed teeth, sometimes resulting in an unpleasant odour.</p>\n<h3><span class=\"num\">4</span>Dry mouth</h3>\n<p>Saliva helps wash away food particles and bacteria. Reduced saliva flow can contribute to bad breath.</p>\n<h3><span class=\"num\">5</span>Food habits and lifestyle</h3>\n<p>Garlic, onions, certain spices, tobacco and other dietary or lifestyle factors can affect breath odour.</p>\n<h2>How can you prevent bad breath?</h2>\n<ul><li>Brush twice daily with fluoride toothpaste.</li>\n<li>Clean your tongue regularly.</li>\n<li>Floss or use interdental cleaning aids.</li>\n<li>Drink adequate water.</li>\n<li>Avoid tobacco products.</li>\n<li>Visit your dentist regularly.</li>\n</ul>\n<h2>What if bad breath doesn't go away?</h2>\n<p>Persistent bad breath despite good oral hygiene may indicate gum disease, dental infections, dry mouth or certain medical conditions. A dental evaluation can help identify whether the source is oral or requires further medical assessment.</p>\n<div class=\"ad-end\"><h3>Fresh breath starts with a healthy mouth!</h3>\n<p>Don't rely only on mouth fresheners to cover up persistent bad breath. Identify and treat the underlying cause.</p>\n<p class=\"ad-visit\">Visit Cute Smiles Family Dental Clinic and Implant Centre for an oral health assessment.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-13.jpg",
+    "ending": true
+  },
+  {
+    "title": "Is brushing twice a day enough? Do I really need to floss?",
+    "headline": "Is Brushing Twice a Day Enough? Do I Really Need to Floss?",
+    "category": "Oral Hygiene",
+    "subtitle": "Understanding why brushing alone may not be enough and how interdental cleaning helps protect your teeth and gums.",
+    "meta": ["Reading time: 2 min read", "Oral Hygiene", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">You brush every morning and night. Isn't that enough?</p>\n<p>Brushing twice a day is one of the most important habits for maintaining good oral health. However, there are certain areas of your mouth that a toothbrush cannot clean effectively.</p>\n<p>That's where flossing comes in!</p>\n<h2>Why is brushing alone not enough?</h2>\n<h3><span class=\"num\">1</span>Food particles between teeth</h3>\n<p>Food debris can get trapped in the spaces between adjacent teeth, where toothbrush bristles may not reach properly.</p>\n<h3><span class=\"num\">2</span>Plaque accumulation</h3>\n<p>Bacteria can accumulate between teeth and along the gum line, increasing the risk of cavities and gum inflammation.</p>\n<h3><span class=\"num\">3</span>Hidden cavities</h3>\n<p>Cavities can develop between teeth without being easily visible during ordinary brushing.</p>\n<h2>What exactly does flossing do?</h2>\n<p>Dental floss is a thin thread used to clean the spaces between teeth and remove plaque and food particles.</p>\n<p>Other interdental cleaning aids, such as appropriately sized interdental brushes, can also be useful depending on the spaces between your teeth.</p>\n<h2>What is the correct way to maintain oral hygiene?</h2>\n<ul><li>Brush twice daily using fluoride toothpaste.</li>\n<li>Use a soft-bristled toothbrush.</li>\n<li>Clean between your teeth at least once daily.</li>\n<li>Clean your tongue gently.</li>\n<li>Replace your toothbrush when the bristles become worn.</li>\n<li>Visit your dentist regularly.</li>\n</ul>\n<h2>Is flossing necessary if I don't have food stuck between my teeth?</h2>\n<p>Yes! Flossing is not just about removing visible food particles. Its main purpose is to remove plaque from areas that brushing cannot adequately reach.</p>\n<div class=\"ad-end\"><h3>A healthy smile needs more than just a toothbrush!</h3>\n<p>A combination of proper brushing, interdental cleaning and regular dental check-ups helps maintain long-term oral health.</p>\n<p class=\"ad-visit\">Need help improving your brushing and flossing technique? Visit Cute Smiles Family Dental Clinic and Implant Centre.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-14.jpg",
+    "ending": true
+  },
+  {
+    "title": "Does everyone need to remove their wisdom teeth?",
+    "headline": "Does Everyone Need to Remove Their Wisdom Teeth?",
+    "category": "Oral Surgery",
+    "subtitle": "Understanding wisdom teeth, why they sometimes cause problems and when removal is actually necessary.",
+    "meta": ["Reading time: 2 min read", "Oral Surgery", "Cute Smiles Dental Team"],
+    "body": "<p class=\"lead\">Wisdom teeth are coming in. Does that automatically mean I need surgery?</p>\n<p>Not necessarily! Wisdom teeth, also known as third molars, are the last teeth to develop and usually emerge during late adolescence or early adulthood.</p>\n<p>While some people have no problems with them, others may experience pain, swelling or infection.</p>\n<h2>Why do wisdom teeth cause problems?</h2>\n<h3><span class=\"num\">1</span>Lack of space</h3>\n<p>Sometimes, there isn't enough room in the jaw for wisdom teeth to erupt properly.</p>\n<h3><span class=\"num\">2</span>Impacted wisdom teeth</h3>\n<p>A wisdom tooth may remain partially or completely trapped beneath the gums or bone.</p>\n<h3><span class=\"num\">3</span>Food accumulation</h3>\n<p>Partially erupted wisdom teeth can create areas where food and bacteria accumulate, making cleaning difficult.</p>\n<h3><span class=\"num\">4</span>Infection around the tooth</h3>\n<p>The gum tissue surrounding a partially erupted wisdom tooth can become inflamed or infected. This condition is known as pericoronitis.</p>\n<h2>Does everyone need wisdom tooth removal?</h2>\n<p>No. If a wisdom tooth has erupted properly, is healthy, can be cleaned effectively and is not causing any problems, it may not need removal.</p>\n<p>However, removal may be recommended if it causes recurrent infections, decay, damage to neighbouring teeth or other clinically significant problems.</p>\n<h2>Is wisdom tooth removal painful?</h2>\n<p>The procedure is usually performed under local anaesthesia, which helps prevent pain during surgery. Some swelling, soreness and discomfort can occur during recovery.</p>\n<h2>How do you know whether your wisdom tooth needs removal?</h2>\n<p>A dental examination and appropriate X-ray help assess the position of the tooth, its relationship with neighbouring structures and whether treatment is necessary.</p>\n<div class=\"ad-end\"><h3>Don't wait until wisdom tooth pain becomes unbearable!</h3>\n<p>Early evaluation can help identify potential problems and determine whether removal is necessary.</p>\n<p class=\"ad-visit\">Visit Cute Smiles Family Dental Clinic and Implant Centre for a wisdom tooth evaluation.</p>\n<p class=\"ad-tagline\">Crafting Smiles with Care!</p>\n<p class=\"ad-book\">Call / WhatsApp: <a href=\"tel:+918610767124\">8610767124</a></p>\n</div>",
+    "image": "article-15.jpg",
+    "ending": true
+  }
+];
     const blogGrid = document.getElementById("blogGrid");
     if (BLOG_POSTS.length) {
       blogGrid.innerHTML = "";
-      BLOG_POSTS.forEach(function (post) {
-        const card = document.createElement("a");
+      BLOG_POSTS.forEach(function (post, i) {
+        const card = document.createElement("article");
         card.className = "blog-card";
-        card.href = post.url;
-        card.innerHTML = '<img src="' + post.image + '" alt="' + post.title + '" loading="lazy">' +
-          '<div class="body"><div class="tag">' + post.tag + '</div><h3>' + post.title + '</h3><p>' + post.summary + '</p></div>';
+        card.innerHTML = '<span class="blog-num">' + String(i + 1).padStart(2, "0") + '</span>' +
+          '<h3>' + post.title + '</h3>' +
+          '<button type="button" class="blog-learn" data-index="' + i + '">Learn more <span aria-hidden="true">&rarr;</span></button>';
         blogGrid.appendChild(card);
       });
     }
+    const articleDialog = document.getElementById("articleDialog");
+    function openArticle(i) {
+      const post = BLOG_POSTS[i];
+      document.getElementById("adTitle").textContent = post.headline || post.title;
+      document.getElementById("adBody").innerHTML = post.body;
+      document.getElementById("adTag").textContent = post.category || "Dental Health";
+      document.querySelector(".ad-sub").textContent = post.subtitle || "Our specialists explain this in simple terms.";
+      const metaEl = document.querySelector(".ad-meta");
+      metaEl.innerHTML = "";
+      (post.meta || ["Reading time: a few minutes", "Dental Health", "Cute Smiles Dental Team"]).forEach(function (m) {
+        const sp = document.createElement("span"); sp.textContent = m; metaEl.appendChild(sp);
+      });
+      document.querySelector(".ad-cta").style.display = post.ending ? "none" : "";
+      const hero = document.getElementById("adHero");
+      if (post.image) { document.getElementById("adImg").src = post.image; hero.hidden = false; } else { hero.hidden = true; }
+      articleDialog.scrollTop = 0;
+      if (!articleDialog.open) articleDialog.showModal();
+      articleDialog.querySelector(".ad-close").focus();
+    }
+    blogGrid.addEventListener("click", function (e) {
+      const btn = e.target.closest(".blog-learn");
+      if (btn) openArticle(Number(btn.dataset.index));
+    });
+    articleDialog.querySelector(".ad-close").addEventListener("click", function () { articleDialog.close(); });
+    articleDialog.addEventListener("click", function (e) { if (e.target === articleDialog) articleDialog.close(); });
+    articleDialog.querySelector(".ad-faq").addEventListener("click", function () { articleDialog.close(); });
     const galleryGrid = document.getElementById("galleryGrid");
     if (GALLERY_PHOTOS.length) {
       galleryGrid.innerHTML = "";
